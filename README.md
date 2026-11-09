@@ -1,2 +1,2 @@
-# phase-3
-software enginner project phase 3
+# Phase-3
+Software Engineering Project Phase 3
