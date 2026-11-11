@@ -1,5 +1,5 @@
 <odoo>
-    <menuitem id="estate_menu_root" name="Real Estate">
+    <menuitem id="estate_menu_root" name="Bromelia">
         <menuitem id="estate_first_level_menu" name="Property Settings">
             <menuitem id="estate_model_menu_action" action="estate_property_action"/>
         </menuitem>

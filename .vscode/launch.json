@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Odoo 19",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "C:\\Program Files\\Odoo 19.0.20260714\\python\\python.exe",
+            "program": "C:\\Program Files\\Odoo 19.0.20260714\\server\\odoo-bin",
+            "args": [
+                "-c",
+                "C:\\Program Files\\Odoo 19.0.20260714\\server\\odoo.conf"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}
