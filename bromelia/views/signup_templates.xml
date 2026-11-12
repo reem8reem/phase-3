@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Custom full-screen layout for Bromelia registration -->
+    <template id="bromelia_signup_layout" name="Bromelia Signup Layout">
+
+        <t t-call="web.frontend_layout">
+
+            <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+            <t t-set="body_classname" t-value="'bg-white'"/>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <style>
+                html, body, #wrapwrap {
+                    min-height: 100%;
+                }
+
+                .bromelia-signup-shell {
+                    min-height: 100vh;
+                }
+
+                /* Left introduction panel */
+                .bromelia-signup-intro {
+                    background-color: #56358C;
+                    color: white;
+                    text-align: center;
+                }
+
+                .bromelia-signup-intro h1 {
+                    font-size: 4rem;
+                    letter-spacing: 3px;
+                }
+
+                .bromelia-signup-intro h2 {
+                    font-size: 1.6rem;
+                }
+
+                .bromelia-signup-intro p {
+                    font-size: 1rem;
+                }
+
+                /* Bromelia logo */
+                .bromelia-logo {
+                    width: 250px;
+                    height: auto;
+                    object-fit: contain;
+                    display: block;
+                    margin: 0 auto 25px;
+                }
+
+                /* Right registration panel */
+                .bromelia-signup-form-side {
+                    background-color: #F8F6FB;
+                }
+
+                .bromelia-signup-form-wrap {
+                    width: 100%;
+                    max-width: 620px;
+                }
+
+                /* Modern white registration card */
+                .bromelia-signup-card {
+                    background-color: #FFFFFF;
+                    padding: 55px;
+                    border-radius: 28px;
+                    box-shadow: 0 12px 40px rgba(60, 35, 90, 0.09);
+                    border: 1px solid #EEE8F5;
+                }
+
+                /* Registration heading */
+                .bromelia-signup-card h2 {
+                    font-size: 1.8rem;
+                    color: #302344;
+                }
+
+                .bromelia-signup-card > p {
+                    font-size: 0.95rem;
+                    color: #88818F;
+                }
+
+                /* Input fields */
+                .bromelia-signup-card .oe_signup_form .form-control {
+                    border: 1px solid #E5DFEB;
+                    background-color: #FCFBFD;
+                    border-radius: 12px;
+                    padding: 13px 15px;
+                    min-height: 48px;
+                    box-shadow: none;
+                    transition: border-color 0.2s, box-shadow 0.2s;
+                }
+
+                .bromelia-signup-card .oe_signup_form .form-control:focus {
+                    border-color: #8863B5;
+                    background-color: #FFFFFF;
+                    box-shadow: 0 0 0 3px rgba(104, 67, 163, 0.12);
+                }
+
+                /* Create account button */
+                .bromelia-signup-card .oe_signup_form .btn-primary {
+                    background: linear-gradient(135deg, #7651AD, #56358C);
+                    border: none;
+                    border-radius: 12px;
+                    padding: 13px;
+                    font-weight: 600;
+                    min-height: 48px;
+                    box-shadow: 0 5px 14px rgba(86, 53, 140, 0.18);
+                    transition: transform 0.2s, box-shadow 0.2s;
+                }
+
+                .bromelia-signup-card .oe_signup_form .btn-primary:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 18px rgba(86, 53, 140, 0.25);
+                }
+
+                /* Links */
+                .bromelia-signup-card .oe_signup_form .btn-link {
+                    color: #6843A3;
+                }
+
+                /* Smaller screens */
+                @media (max-width: 991px) {
+                    .bromelia-signup-intro {
+                        min-height: 35vh;
+                        padding: 40px 25px !important;
+                    }
+
+                    .bromelia-signup-intro h1 {
+                        font-size: 3rem;
+                    }
+
+                    .bromelia-signup-form-side {
+                        min-height: 65vh;
+                    }
+                }
+
+                @media (max-width: 576px) {
+                    .bromelia-logo {
+                        width: 120px;
+                    }
+
+                    .bromelia-signup-card {
+                        padding: 28px 22px;
+                        border-radius: 18px;
+                    }
+
+                    .bromelia-signup-card h2 {
+                        font-size: 1.5rem;
+                    }
+                }
+            </style>
+
+            <div class="container-fluid p-0">
+                <div class="row g-0 bromelia-signup-shell">
+
+                    <!-- Left side: Bromelia introduction -->
+                    <div class="col-lg-6 bromelia-signup-intro
+                                d-flex align-items-center justify-content-center p-5">
+
+                        <div style="max-width: 480px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translateY(-50px);">
+
+                            <!-- Bromelia company logo -->
+                            <img src="/bromelia/static/src/img/bromelia_logo.png"
+                                 alt="Bromelia Logo"
+                                 class="bromelia-logo mb-4"/>
+
+                            <h1 class="fw-bold mb-4">
+                                BROMELIA
+                            </h1>
+
+                            <h2 class="fw-bold mb-3">
+                                Welcome to a better way to manage your stay.
+                            </h2>
+
+                            <p>
+                                Your space. Your experience.
+                                All in one place.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <!-- Right side: Registration form -->
+                    <div class="col-lg-6 bromelia-signup-form-side
+                                d-flex align-items-center justify-content-center p-4 p-md-5">
+
+                        <div class="bromelia-signup-form-wrap">
+
+                            <!-- Registration card -->
+                            <div class="bromelia-signup-card">
+
+                                <h2 class="fw-bold mb-2">
+                                    Create your account
+                                </h2>
+
+                                <p class="mb-4">
+                                    Join Bromelia today.
+                                </p>
+
+                                <!-- Original Odoo registration form -->
+                                <t t-out="0"/>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </t>
+
+    </template>
+
+
+    <!-- Use the custom layout for signup only -->
+    <template id="bromelia_signup_branding"
+              inherit_id="auth_signup.signup"
+              name="Bromelia Sign Up">
+
+        <xpath expr="//t[@t-call='web.login_layout']"
+               position="attributes">
+
+            <attribute name="t-call">bromelia.bromelia_signup_layout</attribute>
+
+        </xpath>
+
+    </template>
+
+</odoo>
