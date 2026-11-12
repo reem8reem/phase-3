@@ -1,6 +1,6 @@
 <odoo>
   <template id="login_template" name="Bromelia Login">
-    <t t-call="web.frontend_layout">
+    <t t-call="web.login_layout">
       <div class="container mt-5" style="max-width:400px">
         <h3>Log into account</h3>
         <p t-if="error" class="text-danger" t-out="error"/>
