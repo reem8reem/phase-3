@@ -1,0 +1,22 @@
+<odoo>
+  <template id="login_template" name="Bromelia Login">
+    <t t-call="web.frontend_layout">
+      <div class="container mt-5" style="max-width:400px">
+        <h3>Log into account</h3>
+        <p t-if="error" class="text-danger" t-out="error"/>
+        <form action="/bromelia/login/submit" method="post">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <div class="mb-3">
+            <label>Username</label>
+            <input type="text" name="login" class="form-control" required="required"/>
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control" required="required"/>
+          </div>
+          <button type="submit" class="btn btn-primary">Log in</button>
+        </form>
+      </div>
+    </t>
+  </template>
+</odoo>
