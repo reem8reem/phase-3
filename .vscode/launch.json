@@ -7,10 +7,12 @@
             "request": "launch",
             "python": "C:\\Program Files\\Odoo 19.0.20260714\\python\\python.exe",
             "program": "C:\\Program Files\\Odoo 19.0.20260714\\server\\odoo-bin",
-            "args": [
-                "-c",
-                "C:\\Program Files\\Odoo 19.0.20260714\\server\\odoo.conf"
-            ],
+               "args": [
+                    "-c",
+                    "C:\\Program Files\\Odoo 19.0.20260714\\server\\odoo.conf",
+                    "-d", "admin",
+                    "-u", "bromelia"
+                ],
             "console": "integratedTerminal",
             "justMyCode": false
         }

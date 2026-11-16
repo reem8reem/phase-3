@@ -14,6 +14,7 @@
         "views/estate_property_tag_views.xml",
         "views/signup_templates.xml",
         "views/estate_menus.xml",
-        "security/ir.model.access.csv"
+        "security/ir.model.access.csv",
+        'views/login_template.xml',
     ]
 }

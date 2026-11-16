@@ -1,0 +1,72 @@
+<odoo>
+  <template id="login_template" name="Bromelia Login">
+    <t t-call="web.layout">
+      <t t-set="title">Bromelia | Log in</t>
+      <t t-set="head">
+        <link rel="stylesheet" href="/bromelia/static/src/css/login.css"/>
+      </t>
+
+      <div class="b-page">
+        <canvas id="bromelia-canvas"></canvas>
+
+        <div class="b-wrap">
+          <div class="b-card">
+
+            <div class="b-logo">
+              <img src="/bromelia/static/src/img/logo.png?v=5" alt="Bromelia"
+                   onerror="this.style.display='none';document.getElementById('b-logo-fallback').style.display='block';"/>
+              <svg id="b-logo-fallback" viewBox="-50 -50 100 100" width="70" height="70"
+                   style="display:none" fill="none" stroke="#fff" stroke-width="2.5">
+                <g>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(288)"/>
+                </g>
+              </svg>
+            </div>
+
+            <h1 class="b-title">Log In</h1>
+            <p class="b-sub">as a:</p>
+
+            <p t-if="error" class="b-error" t-out="error"/>
+
+            <form action="/bromelia/login/submit" method="post" id="b-form">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <input type="hidden" name="role" id="b-role-input" value="guest"/>
+
+              <div class="b-roles" id="b-roles" style="--i:0">
+                <span class="b-pill"></span>
+                <button type="button" class="b-role active" data-role="guest"
+                        data-label="Email or Phone Number">Guest</button>
+                <button type="button" class="b-role" data-role="staff"
+                        data-label="Username or Phone Number">Staff</button>
+                <button type="button" class="b-role" data-role="owner"
+                        data-label="Username or Phone Number">Owner</button>
+              </div>
+
+              <label class="b-label" id="b-login-label">Email or Phone Number</label>
+              <input type="text" name="login" class="b-input" required="required"
+                     autocomplete="username"/>
+
+              <label class="b-label">Password</label>
+              <div class="b-pass">
+                <input type="password" name="password" id="b-password" class="b-input"
+                       required="required" autocomplete="current-password"/>
+                <button type="button" id="b-toggle" class="b-toggle">Show</button>
+              </div>
+
+              <button type="submit" class="b-btn"><span>Log in</span></button>
+            </form>
+
+            <p class="b-foot">Don't have an account? <a href="#">Sign up</a></p>
+            <p class="b-tiny">By logging in, you agree to our Terms of Service and Privacy Policy</p>
+          </div>
+        </div>
+      </div>
+
+      <script src="/bromelia/static/src/js/login.js"></script>
+    </t>
+  </template>
+</odoo>
