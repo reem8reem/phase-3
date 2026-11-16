@@ -40,6 +40,11 @@
 
                         <!-- Original Odoo Signup Form -->
                         <t t-out="0"/>
+                        
+                        <p class="b-foot">
+                            Already have an account?
+                            <a href="/bromelia/login">Log in</a>
+                        </p>
 
                     </div>
 

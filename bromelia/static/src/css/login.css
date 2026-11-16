@@ -40,7 +40,6 @@ html, body { margin: 0; height: 100%; }
 }
 
 .b-logo { height: 80px; display: flex; align-items: center; justify-content: center;
-  animation: bFloat 4s ease-in-out infinite;
   filter: drop-shadow(0 0 14px rgba(183, 156, 245, 0.8)); }
 .b-logo img { max-height: 76px; max-width: 160px; }
 @keyframes bFloat {

@@ -11,6 +11,7 @@
                     "-c",
                     "C:\\Program Files\\Odoo 19.0.20260714\\server\\odoo.conf",
                     "-d", "admin",
+                    "--addons-path=C:\\Users\\szfz2\\OneDrive\\Documents\\phase-3,C:\\Program Files\\Odoo 19.0.20260714\\server\\addons,C:\\Program Files\\Odoo 19.0.20260714\\server\\Workshop",
                     "-u", "bromelia"
                 ],
             "console": "integratedTerminal",

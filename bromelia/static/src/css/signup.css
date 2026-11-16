@@ -283,3 +283,24 @@ body {
     }
 }
 
+.b-foot {
+    margin: 18px 0 6px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.b-foot a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.b-foot a:hover {
+    color: var(--b-glow);
+}
+
+
+/* Hide Odoo's default Already have an account link */
+.b-card a[href="/web/login?"] {
+    display: none !important;
+}

@@ -60,7 +60,10 @@
               <button type="submit" class="b-btn"><span>Log in</span></button>
             </form>
 
-            <p class="b-foot">Don't have an account? <a href="#">Sign up</a></p>
+            <p class="b-foot">
+                Don't have an account?
+                <a href="/web/signup">Sign up</a>
+            </p>
             <p class="b-tiny">By logging in, you agree to our Terms of Service and Privacy Policy</p>
           </div>
         </div>
