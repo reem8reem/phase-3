@@ -1,22 +1,69 @@
 <odoo>
   <template id="login_template" name="Bromelia Login">
-    <t t-call="web.login_layout">
-      <div class="container mt-5" style="max-width:400px">
-        <h3>Log into account</h3>
-        <p t-if="error" class="text-danger" t-out="error"/>
-        <form action="/bromelia/login/submit" method="post">
-          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-          <div class="mb-3">
-            <label>Username</label>
-            <input type="text" name="login" class="form-control" required="required"/>
+    <t t-call="web.layout">
+      <t t-set="title">Bromelia | Log in</t>
+      <t t-set="head">
+        <link rel="stylesheet" href="/bromelia/static/src/css/login.css"/>
+      </t>
+
+      <div class="c-page">
+        <span class="c-blob c-blob1"></span>
+        <span class="c-blob c-blob2"></span>
+        <span class="c-blob c-blob3"></span>
+
+        <div class="c-wrap">
+          <div class="c-card">
+
+            <div class="c-logo">
+              <img src="/bromelia/static/src/img/logo.png?v=1" alt="Bromelia"/>
+            </div>
+
+            <h1 class="c-title">Welcome to Bromelia</h1>
+            <p class="c-sub">Log in to your account</p>
+
+            <p t-if="error" class="c-error" t-out="error"/>
+
+            <form action="/bromelia/login/submit" method="post" id="c-form">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <input type="hidden" name="role" id="c-role-input" value="guest"/>
+
+              <div class="c-roles" id="c-roles" style="--i:0">
+                <span class="c-pill"></span>
+                <button type="button" class="c-role active" data-role="guest"
+                        data-label="Email or Phone Number">Guest</button>
+                <button type="button" class="c-role" data-role="staff"
+                        data-label="Username or Phone Number">Staff</button>
+                <button type="button" class="c-role" data-role="owner"
+                        data-label="Username or Phone Number">Owner</button>
+              </div>
+
+              <label class="c-label" id="c-login-label">Email or Phone Number</label>
+              <input type="text" name="login" class="c-input" required="required"
+                     autocomplete="username" placeholder="Enter your login"/>
+
+              <label class="c-label">Password</label>
+              <div class="c-pass">
+                <input type="password" name="password" id="c-password" class="c-input"
+                       required="required" autocomplete="current-password"
+                       placeholder="Enter your password"/>
+                <button type="button" id="c-toggle" class="c-eye" aria-label="Show password">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                       stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+
+              <button type="submit" class="c-btn"><span>Log in</span></button>
+            </form>
+
+            <p class="c-foot">Don't have an account? <a href="#">Sign up</a></p>
           </div>
-          <div class="mb-3">
-            <label>Password</label>
-            <input type="password" name="password" class="form-control" required="required"/>
-          </div>
-          <button type="submit" class="btn btn-primary">Log in</button>
-        </form>
+        </div>
       </div>
+
+      <script src="/bromelia/static/src/js/login.js"></script>
     </t>
   </template>
 </odoo>
