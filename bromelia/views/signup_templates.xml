@@ -40,7 +40,7 @@
 
                         <!-- Original Odoo Signup Form -->
                         <t t-out="0"/>
-                        
+
                         <p class="b-foot">
                             Already have an account?
                             <a href="/bromelia/login">Log in</a>
@@ -69,6 +69,43 @@
                position="attributes">
 
             <attribute name="t-call">bromelia.bromelia_signup_layout</attribute>
+
+        </xpath>
+
+    </template>
+
+    <!-- Add Bromelia Role to the Signup Form -->
+    <template id="bromelia_signup_role"
+              inherit_id="auth_signup.signup"
+              name="Bromelia Signup Role">
+
+        <xpath expr="//form[hasclass('oe_signup_form')]/div[hasclass('field-login')]"
+               position="after">
+
+            <div class="mb-3 field-role">
+                <label for="bromelia_role" class="form-label">
+                    Account Type
+                </label>
+
+                <select name="bromelia_role"
+                        id="bromelia_role"
+                        class="form-select"
+                        required="required">
+
+                    <option value="guest" selected="selected">
+                        Guest
+                    </option>
+
+                    <option value="staff">
+                        Staff
+                    </option>
+
+                    <option value="owner">
+                        Owner
+                    </option>
+
+                </select>
+            </div>
 
         </xpath>
 
