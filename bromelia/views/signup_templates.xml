@@ -75,7 +75,7 @@
     </template>
 
 
-    <!-- Add Bromelia Role and Phone Number -->
+    <!-- Add Bromelia Role and Phone Number (preserving values on error) -->
     <template id="bromelia_signup_role"
               inherit_id="auth_signup.signup"
               name="Bromelia Signup Role and Phone">
@@ -94,15 +94,15 @@
                         class="form-select"
                         required="required">
 
-                    <option value="guest" selected="selected">
+                    <option value="guest" t-att-selected="'selected' if (bromelia_role or 'guest') == 'guest' else None">
                         Guest
                     </option>
 
-                    <option value="staff">
+                    <option value="staff" t-att-selected="'selected' if bromelia_role == 'staff' else None">
                         Staff
                     </option>
 
-                    <option value="owner">
+                    <option value="owner" t-att-selected="'selected' if bromelia_role == 'owner' else None">
                         Owner
                     </option>
 
@@ -120,6 +120,7 @@
                        id="phone"
                        class="form-control"
                        placeholder="Enter your phone number"
+                       t-att-value="phone or ''"
                        required="required"
                        autocomplete="tel"/>
 
@@ -130,4 +131,3 @@
     </template>
 
 </odoo>
-

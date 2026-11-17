@@ -14,3 +14,8 @@ class ResUsers(models.Model):
         default='guest',
         required=True
     )
+
+    # New database fields for 2FA Authentication
+    auth_code = fields.Char(string='Verification Code', copy=False)
+    auth_code_expiry = fields.Datetime(string='Code Expiry', copy=False)
+    is_bromelia_verified = fields.Boolean(string='Is Verified', default=False)

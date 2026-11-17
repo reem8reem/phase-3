@@ -16,5 +16,6 @@
         "views/estate_menus.xml",
         "security/ir.model.access.csv",
         'views/login_template.xml',
+        'views/authenticate_template.xml',
     ]
 }

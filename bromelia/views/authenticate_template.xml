@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- 1. 2FA Authentication Template -->
+  <template id="authenticate_template" name="Bromelia Authenticate">
+    <t t-call="web.layout">
+      <t t-set="title">Bromelia | Verify Account</t>
+      <t t-set="head">
+        <link rel="stylesheet" href="/bromelia/static/src/css/login.css"/>
+        <style>
+          /* Self-contained 2-tab Email / SMS switcher (isolated from 3-tab login.css) */
+          .b-2fa-tabs {
+            position: relative;
+            display: flex;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 4px;
+            margin-bottom: 16px;
+          }
+          .b-2fa-pill {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            bottom: 4px;
+            width: calc(50% - 4px);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            box-shadow: 0 4px 14px rgba(109, 40, 217, 0.45);
+            transition: transform 0.25s ease;
+            z-index: 1;
+          }
+          .b-2fa-tabs.is-sms .b-2fa-pill {
+            transform: translateX(100%);
+          }
+          .b-2fa-btn {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 0;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            outline: none;
+          }
+          .b-2fa-btn.active {
+            color: #ffffff;
+          }
+          .b-2fa-btn:focus {
+            outline: none;
+          }
+          .b-otp-input {
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 0.45rem;
+            font-weight: 700;
+          }
+          .b-channel-info {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 14px;
+            text-align: center;
+          }
+          .b-success {
+            background: rgba(40, 167, 69, 0.25);
+            border: 1px solid rgba(40, 167, 69, 0.6);
+            color: #d4edda;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            text-align: center;
+          }
+          .b-resend-form {
+            text-align: center;
+            margin-top: 12px;
+          }
+          .b-resend-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            text-decoration: underline;
+            font-size: 0.85rem;
+            cursor: pointer;
+            opacity: 0.9;
+          }
+        </style>
+      </t>
+
+      <div class="b-page">
+        <canvas id="bromelia-canvas"></canvas>
+
+        <div class="b-wrap">
+          <div class="b-card">
+
+            <div class="b-logo">
+              <img src="/bromelia/static/src/img/logo.png?v=5" alt="Bromelia"/>
+            </div>
+
+            <h1 class="b-title">Verify Identity</h1>
+            <p class="b-sub">Choose how to receive your 6-digit code:</p>
+
+            <p t-if="error" class="b-error" t-out="error"/>
+            <p t-if="message" class="b-success" t-out="message"/>
+
+            <!-- Clean 2-Option Email / SMS Switcher -->
+            <div t-att-class="'b-2fa-tabs' + (' is-sms' if channel == 'sms' else '')" id="auth-tabs">
+              <span class="b-2fa-pill"></span>
+              <button type="button"
+                      t-att-class="'b-2fa-btn' + (' active' if (channel or 'email') == 'email' else '')"
+                      id="btn-email"
+                      onclick="switchChannel('email')">Email</button>
+              <button type="button"
+                      t-att-class="'b-2fa-btn' + (' active' if channel == 'sms' else '')"
+                      id="btn-sms"
+                      onclick="switchChannel('sms')">SMS</button>
+            </div>
+
+            <p class="b-channel-info" id="channel-text">
+              <t t-if="channel == 'sms'">
+                Code sent via SMS to: <strong t-esc="masked_phone"/>
+              </t>
+              <t t-else="">
+                Code sent via Email to: <strong t-esc="masked_email"/>
+              </t>
+            </p>
+
+            <!-- Verification Form -->
+            <form action="/bromelia/authenticate/verify" method="post">
+              <input type="hidden" name="csrf_token" id="csrf-token-input" t-att-value="request.csrf_token()"/>
+              <input type="hidden" name="channel" id="verify-channel" t-att-value="channel or 'email'"/>
+
+              <label class="b-label">6-Digit Verification Code</label>
+              <input type="text" name="code" maxlength="6" pattern="\d{6}"
+                     placeholder="000000" class="b-input b-otp-input"
+                     required="required" autocomplete="one-time-code"/>
+
+              <button type="submit" class="b-btn" style="margin-top: 16px;">
+                <span>Verify &amp; Continue</span>
+              </button>
+            </form>
+
+            <!-- Resend Code Button -->
+            <form action="/bromelia/authenticate/resend" method="post" class="b-resend-form">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <input type="hidden" name="channel" id="resend-channel" t-att-value="channel or 'email'"/>
+              <button type="submit" class="b-resend-btn">Resend Verification Code</button>
+            </form>
+
+            <p class="b-foot">
+              Wrong account? <a href="/bromelia/login">Back to Log in</a>
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <script src="/bromelia/static/src/js/login.js"></script>
+      <script>
+        function switchChannel(channel) {
+          const tabs = document.getElementById('auth-tabs');
+          if (channel === 'sms') {
+            tabs.classList.add('is-sms');
+          } else {
+            tabs.classList.remove('is-sms');
+          }
+
+          document.getElementById('resend-channel').value = channel;
+          document.getElementById('verify-channel').value = channel;
+          document.getElementById('btn-email').classList.toggle('active', channel === 'email');
+          document.getElementById('btn-sms').classList.toggle('active', channel === 'sms');
+
+          const info = document.getElementById('channel-text');
+          const emailVal = "<t t-esc="masked_email"/>";
+          const phoneVal = "<t t-esc="masked_phone"/>";
+
+          if (channel === 'sms') {
+            info.innerHTML = 'Sending SMS code to: <strong>' + phoneVal + '</strong>...';
+          } else {
+            info.innerHTML = 'Sending Email code to: <strong>' + emailVal + '</strong>...';
+          }
+
+          const csrfToken = document.getElementById('csrf-token-input').value;
+          const formData = new URLSearchParams();
+          formData.append('csrf_token', csrfToken);
+          formData.append('channel', channel);
+
+          fetch('/bromelia/authenticate/send-channel', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: formData.toString()
+          }).then(() => {
+            if (channel === 'sms') {
+              info.innerHTML = 'Code sent via SMS to: <strong>' + phoneVal + '</strong>';
+            } else {
+              info.innerHTML = 'Code sent via Email to: <strong>' + emailVal + '</strong>';
+            }
+          });
+        }
+      </script>
+    </t>
+  </template>
+
+  <!-- 2. Placeholder Home Page -->
+  <template id="home_template" name="Bromelia Home">
+    <t t-call="web.layout">
+      <t t-set="title">Bromelia | Home</t>
+      <t t-set="head">
+        <link rel="stylesheet" href="/bromelia/static/src/css/login.css"/>
+      </t>
+      <div class="b-page">
+        <canvas id="bromelia-canvas"></canvas>
+        <div class="b-wrap">
+          <div class="b-card" style="text-align: center;">
+            <div class="b-logo">
+              <img src="/bromelia/static/src/img/logo.png?v=5" alt="Bromelia"/>
+            </div>
+            <h1 class="b-title">Welcome to Bromelia</h1>
+            <p class="b-sub">
+              Logged in as <strong t-esc="user_name"/> (<span t-esc="user_role"/>)
+            </p>
+            <p class="b-tiny" style="margin: 20px 0;">
+              Home page placeholder — ready for the Bromelia dashboard!
+            </p>
+            <a t-if="user_role in ('Staff', 'Owner')" href="/odoo" class="b-btn"
+               style="display: block; text-decoration: none; margin-bottom: 12px;">
+              <span>Open Management Backend</span>
+            </a>
+            <a href="/web/session/logout?redirect=/bromelia/login" class="b-foot"
+               style="display: inline-block; color: #fff; text-decoration: underline;">
+              Log out
+            </a>
+          </div>
+        </div>
+      </div>
+      <script src="/bromelia/static/src/js/login.js"></script>
+    </t>
+  </template>
+</odoo>

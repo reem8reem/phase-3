@@ -34,21 +34,31 @@
 
             <form action="/bromelia/login/submit" method="post" id="b-form">
               <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-              <input type="hidden" name="role" id="b-role-input" value="guest"/>
+              <input type="hidden" name="role" id="b-role-input" t-att-value="role or 'guest'"/>
 
-              <div class="b-roles" id="b-roles" style="--i:0">
+              <div class="b-roles" id="b-roles"
+                   t-att-style="'--i:' + ('1' if role == 'staff' else ('2' if role == 'owner' else '0'))">
                 <span class="b-pill"></span>
-                <button type="button" class="b-role active" data-role="guest"
+                <button type="button"
+                        t-att-class="'b-role' + (' active' if (role or 'guest') == 'guest' else '')"
+                        data-role="guest"
                         data-label="Email or Phone Number">Guest</button>
-                <button type="button" class="b-role" data-role="staff"
+                <button type="button"
+                        t-att-class="'b-role' + (' active' if role == 'staff' else '')"
+                        data-role="staff"
                         data-label="Username or Phone Number">Staff</button>
-                <button type="button" class="b-role" data-role="owner"
+                <button type="button"
+                        t-att-class="'b-role' + (' active' if role == 'owner' else '')"
+                        data-role="owner"
                         data-label="Username or Phone Number">Owner</button>
               </div>
 
-              <label class="b-label" id="b-login-label">Email or Phone Number</label>
-              <input type="text" name="login" class="b-input" required="required"
-                     autocomplete="username"/>
+              <label class="b-label" id="b-login-label">
+                <t t-if="(role or 'guest') == 'guest'">Email or Phone Number</t>
+                <t t-else="">Username or Phone Number</t>
+              </label>
+              <input type="text" name="login" class="b-input" t-att-value="login or ''"
+                     required="required" autocomplete="username"/>
 
               <label class="b-label">Password</label>
               <div class="b-pass">
