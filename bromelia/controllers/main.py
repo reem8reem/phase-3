@@ -1,5 +1,6 @@
-from odoo import http
+from odoo import http, _
 from odoo.http import request
+from odoo.exceptions import UserError
 from odoo.addons.auth_signup.controllers.main import AuthSignupHome
 
 
@@ -38,13 +39,22 @@ class BromeliaSignup(AuthSignupHome):
     def _prepare_signup_values(self, qcontext):
         values = super()._prepare_signup_values(qcontext)
 
-        # Get the selected role from the signup form
+        # Get the selected role
         role = request.params.get('bromelia_role', 'guest')
 
-        # Only accept the three available roles
+        # Accept only the available roles
         if role not in ('guest', 'staff', 'owner'):
             role = 'guest'
 
         values['bromelia_role'] = role
+
+        # Get and validate the phone number
+        phone = (request.params.get('phone') or '').strip()
+
+        if not phone:
+            raise UserError(_("Phone number is required."))
+
+        # Save the phone number to the user account
+        values['phone'] = phone
 
         return values

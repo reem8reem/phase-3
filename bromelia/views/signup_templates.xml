@@ -74,14 +74,16 @@
 
     </template>
 
-    <!-- Add Bromelia Role to the Signup Form -->
+
+    <!-- Add Bromelia Role and Phone Number -->
     <template id="bromelia_signup_role"
               inherit_id="auth_signup.signup"
-              name="Bromelia Signup Role">
+              name="Bromelia Signup Role and Phone">
 
         <xpath expr="//form[hasclass('oe_signup_form')]/div[hasclass('field-login')]"
                position="after">
 
+            <!-- Account Type -->
             <div class="mb-3 field-role">
                 <label for="bromelia_role" class="form-label">
                     Account Type
@@ -105,6 +107,22 @@
                     </option>
 
                 </select>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="mb-3 field-phone">
+                <label for="phone" class="form-label">
+                    Phone Number
+                </label>
+
+                <input type="tel"
+                       name="phone"
+                       id="phone"
+                       class="form-control"
+                       placeholder="Enter your phone number"
+                       required="required"
+                       autocomplete="tel"/>
+
             </div>
 
         </xpath>
