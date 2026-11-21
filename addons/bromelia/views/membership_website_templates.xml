@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="bromelia_demo_card_option"
+              inherit_id="payment.form">
+
+        <xpath expr="//div[@id='o_payment_methods']/ul"
+               position="inside">
+
+            <li class="list-group-item d-flex align-items-center gap-3 py-3">
+                <input
+                    type="radio"
+                    name="bromelia_demo_payment"
+                    id="bromelia_demo_card"
+                    class="form-check-input"
+                />
+
+                <label for="bromelia_demo_card"
+                       class="mb-0 d-flex align-items-center gap-2">
+                    <i class="fa fa-credit-card"/>
+                    <strong>Credit or Debit Card</strong>
+                    <span class="text-muted small">(Demo only)</span>
+                </label>
+            </li>
+
+        </xpath>
+    </template>
+</odoo>
