@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="estate_property_action" model="ir.actions.act_window">
         <field name="name">Properties</field>
@@ -9,35 +10,64 @@
         <field name="name">estate.property.form</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Property">
+                <header>
+                    <button name="action_create_booking" string="📅 Book This Property" type="object" class="btn-primary"/>
+                </header>
                 <sheet>
-                    <h1>
-                        <field name="property_type_id"/>
-                    </h1>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Property Name"/>
+                        </h1>
+                    </div>
                     <group>
-                        <field name="tag_ids" widget="many2many_tags"
-                               options="{'color_field': 'color'}"/>
-                        <field name="property_type_id"/>
-                        <field name="expected_price"/>
-                        <field name="selling_price"/>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="property_type_id"/>
+                            <field name="city"/>
+                            <field name="country_name"/>
+                        </group>
+                        <group>
+                            <field name="expected_price"/>
+                            <field name="selling_price"/>
+                            <field name="max_guests"/>
+                        </group>
                     </group>
 
                     <notebook>
                         <page string="Description">
                             <group>
-                                <field name="bedrooms"/>
+                                <group>
+                                    <field name="bedrooms"/>
+                                    <field name="living_area"/>
+                                    <field name="has_garden"/>
+                                    <field name="garden_area" invisible="not has_garden"/>
+                                    <field name="total_area"/>
+                                </group>
+                                <group>
+                                    <field name="pets_allowed"/>
+                                    <field name="washing_machine"/>
+                                </group>
+                            </group>
+                            <group string="Description &amp; Highlights">
                                 <field name="description"/>
-                                <field name="living_area"/>
-                                <field name="has_garden"/>
-                                <field name="garden_area"/>
-                                <field name="total_area"/>
+                                <field name="amenities"/>
                             </group>
                         </page>
 
-                        <page string="Other Info">
+                        <page string="Photos">
                             <group>
+                                <field name="image_1920" widget="image" style="max-height:180px;"/>
+                                <field name="image_secondary" widget="image" style="max-height:180px;"/>
+                                <field name="image_tertiary" widget="image" style="max-height:180px;"/>
+                            </group>
+                        </page>
+
+                        <page string="Host &amp; Other Info">
+                            <group>
+                                <field name="salesperson_id" string="Host"/>
                                 <field name="buyer_id"/>
-                                <field name="salesperson_id"/>
+                                <field name="host_bio"/>
                             </group>
                         </page>
                     </notebook>
@@ -52,18 +82,11 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
+                <field name="city"/>
                 <field name="bedrooms"/>
+                <field name="max_guests"/>
                 <field name="expected_price"/>
-                <field name="selling_price"/>
             </list>
         </field>
     </record>
-
-    <!-- <record id="estate_property_view_kanban" model="ir.ui.view">
-        <field name="name">estate.property.kanban</field>
-        <field name="model">estate.property</field>
-        <field name="arch" type="xml">
-
-        </field>
-    </record> -->
 </odoo>
