@@ -1,4 +1,4 @@
-/* ---------- Bromelia Signup Theme ---------- */
+/*Bromelia Signup Theme*/
 
 :root {
     --b-purple: #56358C;
@@ -8,7 +8,7 @@
     --b-glow: #B79CF5;
 }
 
-/* ---------- Page Background ---------- */
+/*Page Background*/
 
 html,
 body {
@@ -50,7 +50,7 @@ body {
     z-index: 0;
 }
 
-/* ---------- Main Layout ---------- */
+/*Main Layout*/
 
 .b-wrap {
     position: relative;
@@ -87,7 +87,7 @@ body {
     }
 }
 
-/* ---------- Logo ---------- */
+/*Logo*/
 
 .b-logo {
     height: 80px;
@@ -111,7 +111,7 @@ body {
     }
 }
 
-/* ---------- Headings ---------- */
+/*Headings*/
 
 .b-title {
     margin: 8px 0 0;
@@ -125,7 +125,7 @@ body {
     opacity: 0.8;
 }
 
-/* ---------- Signup Form ---------- */
+/*Signup Form*/
 
 .b-card .oe_signup_form {
     width: 100%;
@@ -260,7 +260,7 @@ body {
     text-decoration: underline;
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 
 @media (max-width: 480px) {
     .b-card {
@@ -273,7 +273,7 @@ body {
     }
 }
 
-/* ---------- Reduced Motion ---------- */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .b-page,
@@ -299,14 +299,13 @@ body {
     color: var(--b-glow);
 }
 
-
 /* Hide Odoo's default Already have an account link */
+
 .b-card a[href="/web/login?"] {
     display: none !important;
 }
 
-
-/* ---------- Bromelia Account Type Dropdown ---------- */
+/* Bromelia Account Type Dropdown */
 
 .b-card .oe_signup_form select#bromelia_role {
     width: 100%;
@@ -354,3 +353,45 @@ body {
     padding: 10px;
 }
 
+/* Password Show/Hide Toggle */
+
+.b-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.b-password-wrapper input {
+    padding-right: 65px !important;
+}
+
+/* Simple text-style Show/Hide button */
+
+.b-password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: var(--b-purple);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 2;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.b-password-toggle:hover,
+.b-password-toggle:focus,
+.b-password-toggle:active {
+    color: var(--b-accent);
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}

@@ -55,6 +55,75 @@
             <!-- Background Animation -->
             <script src="/bromelia/static/src/js/signup.js"></script>
 
+            <!-- Password Visibility Toggle -->
+            <script>
+                (function () {
+                    function setupPasswordToggles() {
+
+                        const passwordFields = [
+                            'password',
+                            'confirm_password'
+                        ];
+
+                        passwordFields.forEach(function (fieldName) {
+
+                            const input = document.querySelector(
+                                '.oe_signup_form input[name="' + fieldName + '"]'
+                            );
+
+                            if (!input || input.dataset.toggleAdded) {
+                                return;
+                            }
+
+                            input.dataset.toggleAdded = 'true';
+
+                            // Create wrapper
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'b-password-wrapper';
+
+                            // Create Show/Hide button
+                            const button = document.createElement('button');
+                            button.type = 'button';
+                            button.className = 'b-password-toggle';
+                            button.textContent = 'Show';
+                            button.setAttribute('aria-label', 'Show password');
+
+                            // Insert wrapper around input
+                            input.parentNode.insertBefore(wrapper, input);
+                            wrapper.appendChild(input);
+                            wrapper.appendChild(button);
+
+                            // Toggle password visibility
+                            button.addEventListener('click', function () {
+
+                                if (input.type === 'password') {
+                                    input.type = 'text';
+                                    button.textContent = 'Hide';
+                                    button.setAttribute('aria-label', 'Hide password');
+                                } else {
+                                    input.type = 'password';
+                                    button.textContent = 'Show';
+                                    button.setAttribute('aria-label', 'Show password');
+                                }
+
+                            });
+
+                        });
+
+                    }
+
+                    if (document.readyState === 'loading') {
+                        document.addEventListener(
+                            'DOMContentLoaded',
+                            setupPasswordToggles
+                        );
+                    } else {
+                        setupPasswordToggles();
+                    }
+
+                })();
+            </script>
+
         </t>
 
     </template>
@@ -75,7 +144,7 @@
     </template>
 
 
-    <!-- Add Bromelia Role and Phone Number (preserving values on error) -->
+    <!-- Add Bromelia Role and Phone Number -->
     <template id="bromelia_signup_role"
               inherit_id="auth_signup.signup"
               name="Bromelia Signup Role and Phone">
@@ -85,6 +154,7 @@
 
             <!-- Account Type -->
             <div class="mb-3 field-role">
+
                 <label for="bromelia_role" class="form-label">
                     Account Type
                 </label>
@@ -94,23 +164,28 @@
                         class="form-select"
                         required="required">
 
-                    <option value="guest" t-att-selected="'selected' if (bromelia_role or 'guest') == 'guest' else None">
+                    <option value="guest"
+                            t-att-selected="'selected' if (bromelia_role or 'guest') == 'guest' else None">
                         Guest
                     </option>
 
-                    <option value="staff" t-att-selected="'selected' if bromelia_role == 'staff' else None">
+                    <option value="staff"
+                            t-att-selected="'selected' if bromelia_role == 'staff' else None">
                         Staff
                     </option>
 
-                    <option value="owner" t-att-selected="'selected' if bromelia_role == 'owner' else None">
+                    <option value="owner"
+                            t-att-selected="'selected' if bromelia_role == 'owner' else None">
                         Owner
                     </option>
 
                 </select>
+
             </div>
 
             <!-- Phone Number -->
             <div class="mb-3 field-phone">
+
                 <label for="phone" class="form-label">
                     Phone Number
                 </label>
@@ -129,5 +204,6 @@
         </xpath>
 
     </template>
+
 
 </odoo>
