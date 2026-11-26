@@ -4,6 +4,7 @@ from odoo import fields, models
 class ResUsers(models.Model):
     _inherit = 'res.users'
 
+    #defines a new fields (role) in the Odoo model
     bromelia_role = fields.Selection(
         [
             ('guest', 'Guest'),

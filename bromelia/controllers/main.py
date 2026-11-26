@@ -355,12 +355,17 @@ class BromeliaHome(http.Controller):
 # BROMELIA SIGNUP
 # =========================================================
 
+#function responsible for preparing the information and making it available
+#for the XML template so that the webpage can display or use that information
 class BromeliaSignup(AuthSignupHome):
 
     def get_auth_signup_qcontext(self):
 
+        #calling odoos original get_auth_signup_qcontext to get information 
+        #that the webpage needs to display or use
         qcontext = super().get_auth_signup_qcontext()
 
+        #adding role and phone number
         qcontext['bromelia_role'] = request.params.get('bromelia_role', 'guest')
         qcontext['phone'] = request.params.get('phone', '')
 
@@ -368,24 +373,29 @@ class BromeliaSignup(AuthSignupHome):
 
     def _prepare_signup_values(self, qcontext):
 
+        #prepares information for creating the user's account in the database
         values = super()._prepare_signup_values(qcontext)
 
         role = request.params.get('bromelia_role', 'guest')
 
+        #added as a precaution incase the user somehow accidently adds a value 
+        #other than the ones allowed
         if role not in ('guest', 'staff', 'owner'):
             role = 'guest'
 
+        #adds the role to the values dictionary
         values['bromelia_role'] = role
 
         phone = (request.params.get('phone') or '').strip()
 
+        #raises error if phone number is not entered
         if not phone:
             raise UserError(_("Phone number is required."))
 
-        existing_phone = request.env['res.users'].sudo().search([
-            ('phone', '=', phone)
-        ], limit=1)
+        #to search for the phone no in the database
+        existing_phone = request.env['res.users'].sudo().search([('phone', '=', phone)], limit=1)
 
+        #raises an error if phone number exists in the system
         if existing_phone:
             raise UserError(_("An account with this phone number already exists."))
 
