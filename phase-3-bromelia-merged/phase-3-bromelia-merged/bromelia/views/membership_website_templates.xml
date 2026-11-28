@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="bromelia_demo_card_option"
+              inherit_id="payment.form">
+
+        <xpath expr="//div[@id='o_payment_methods']/ul"
+               position="inside">
+
+            <li class="list-group-item d-flex align-items-center gap-3 py-3">
+                <input
+                    type="radio"
+                    name="bromelia_demo_payment"
+                    id="bromelia_demo_card"
+                    class="form-check-input"
+                />
+
+                <label for="bromelia_demo_card"
+                       class="mb-0 d-flex align-items-center gap-2">
+                    <i class="fa fa-credit-card"/>
+                    <strong>Credit or Debit Card</strong>
+                    <span class="text-muted small">(Demo only)</span>
+                </label>
+            </li>
+
+        </xpath>
+    </template>
+
+    <template id="membership_plans_page" name="Bromelia Membership Plans">
+        <t t-call="website.layout">
+            <div class="oe_structure py-5" style="background-color: #ebe2f8; min-height: 75vh;">
+                <div class="container text-center">
+                    <h1 class="fw-bold display-5 mb-2">Start Your Membership Now</h1>
+                    <p class="text-muted mb-5">
+                        Enjoy exclusive perks, special rewards, and a membership experience designed around you.
+                    </p>
+
+                    <div class="row justify-content-center g-4 text-start">
+                        <div class="col-md-5">
+                            <div class="card border-0 shadow-sm h-100 p-4 rounded-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="fw-bold mb-0">Weekly Plan</h4>
+                                    <span class="badge bg-primary">35% Off</span>
+                                </div>
+                                <div class="display-6 fw-bold my-2">
+                                    $38.99 <span class="fs-6 fw-normal text-muted">/ week</span>
+                                </div>
+                                <p class="text-muted small mb-4">Valid for 7 days.</p>
+                                <div class="text-end mt-auto">
+                                    <a t-att-href="weekly_url" class="btn btn-primary px-4">Select</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="card border-0 shadow-sm h-100 p-4 rounded-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="fw-bold mb-0">Monthly Plan</h4>
+                                    <span class="badge bg-primary">15% Off</span>
+                                </div>
+                                <div class="display-6 fw-bold my-2">
+                                    $84.99 <span class="fs-6 fw-normal text-muted">/ month</span>
+                                </div>
+                                <p class="text-muted small mb-4">Valid for 30 days.</p>
+                                <div class="text-end mt-auto">
+                                    <a t-att-href="monthly_url" class="btn btn-primary px-4">Select</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-muted small mt-5 mb-0">
+                        No commitments. Cancel at any time.
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

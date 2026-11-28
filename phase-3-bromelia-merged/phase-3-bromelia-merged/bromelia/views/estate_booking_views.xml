@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="estate_booking_view_form" model="ir.ui.view">
+        <field name="name">estate.booking.form</field>
+        <field name="model">estate.booking</field>
+        <field name="arch" type="xml">
+            <form string="Booking">
+                <header>
+                    <button name="action_pay" string="💳 Pay Now" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div style="display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:16px;margin-bottom:24px;background:linear-gradient(135deg,#66457D 0%,#7C6092 100%);">
+                        <div>
+                            <div style="color:#fff;font-size:26px;font-weight:700;line-height:1.1;">Bromelia</div>
+                            <div style="color:#E6DCF2;font-size:14px;">by Vanda</div>
+                        </div>
+                    </div>
+
+                    <group string="📍 Where to?">
+                        <field name="guest_id" readonly="1"/>
+                        <field name="property_id" widget="selection"/>
+                        <field name="location" placeholder="City or area"/>
+                        <field name="price_per_night"/>
+                    </group>
+
+                    <group string="🏡 About this property" invisible="not property_id">
+                        <group>
+                            <field name="property_city"/>
+                            <field name="property_bedrooms"/>
+                            <field name="property_max_guests"/>
+                        </group>
+                        <group>
+                            <field name="property_amenities"/>
+                        </group>
+                    </group>
+
+                    <group string="📅 When?">
+                        <group>
+                            <field name="check_in_date" widget="daterange"
+                                   options="{'end_date_field': 'check_out_date'}"/>
+                            <field name="check_in_time" widget="float_time"/>
+                        </group>
+                        <group>
+                            <field name="check_out_date" widget="daterange"
+                                   options="{'start_date_field': 'check_in_date'}"/>
+                            <field name="check_out_time" widget="float_time"/>
+                        </group>
+                    </group>
+
+                    <group string="👨‍👩‍👧 Who?">
+                        <group>
+                            <field name="adults_id" widget="selection"/>
+                            <field name="children_id" widget="selection"/>
+                        </group>
+                        <group>
+                            <field name="infants" widget="selection"/>
+                            <field name="pets" widget="selection"/>
+                        </group>
+                    </group>
+
+                    <group class="oe_subtotal_footer ms-auto">
+                        <field name="nights"/>
+                        <field name="total_amount" string="Total (AED)"
+                               class="oe_subtotal_footer_separator"/>
+                    </group>
+                    <group invisible="state != 'paid'">
+                        <field name="payment_method"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="estate_booking_view_list" model="ir.ui.view">
+        <field name="name">estate.booking.list</field>
+        <field name="model">estate.booking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="guest_id"/>
+                <field name="property_id"/>
+                <field name="check_in_date"/>
+                <field name="check_out_date"/>
+                <field name="total_amount"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'draft'" decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="estate_booking_pay_view_form" model="ir.ui.view">
+        <field name="name">estate.booking.pay.form</field>
+        <field name="model">estate.booking.pay</field>
+        <field name="arch" type="xml">
+            <form string="Payment">
+                <div style="padding:16px 20px;border-radius:12px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#66457D 0%,#7C6092 100%);">
+                    <div style="font-size:20px;font-weight:700;">Complete your payment</div>
+                    <div style="opacity:.85;">Check your booking and choose how you'd like to pay.</div>
+                </div>
+                <field name="booking_id" invisible="1"/>
+                <group>
+                    <group string="Booking summary">
+                        <field name="property_id"/>
+                        <field name="check_in_date"/>
+                        <field name="check_out_date"/>
+                        <field name="nights"/>
+                    </group>
+                    <group string="Amount due">
+                        <field name="total_amount" class="fs-3 fw-bold"/>
+                    </group>
+                </group>
+                <group string="Payment method">
+                    <field name="payment_method" widget="radio" nolabel="1"/>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="payment_method != 'card'">
+                    You'll be charged the full amount now. Your booking is confirmed straight away.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="payment_method != 'bank'">
+                    Transfer the total to: <b>Bromelia by Vanda</b><br/>
+                    IBAN: AE00 0000 0000 0000 0000 000<br/>
+                    Use your booking reference when transferring.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="payment_method != 'cash'">
+                    Pay the full amount at the property when you check in.
+                </div>
+                <footer>
+                    <button name="action_confirm" string="Confirm Payment" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="estate_booking_action" model="ir.actions.act_window">
+        <field name="name">Bookings</field>
+        <field name="res_model">estate.booking</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

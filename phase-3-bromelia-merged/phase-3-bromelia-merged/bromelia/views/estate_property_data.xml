@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="property_azure_horizon" model="estate.property">
+            <field name="name">Azure Horizon Villa - Malibu</field>
+            <field name="city">Malibu</field>
+            <field name="country_name">United States</field>
+            <field name="expected_price">850</field>
+            <field name="bedrooms">4</field>
+            <field name="max_guests">8</field>
+            <field name="has_garden">True</field>
+            <field name="pets_allowed">True</field>
+            <field name="washing_machine">True</field>
+            <field name="description">Bright, modern coastal villa with panoramic ocean terrace and sunset views.</field>
+            <field name="amenities">Panoramic ocean terrace
+Private heated plunge pool
+Chef's kitchen &amp; Nespresso
+200 Mbps Wi-Fi</field>
+        </record>
+        <record id="property_rani_villa" model="estate.property">
+            <field name="name">Rani Villa - Chicago</field>
+            <field name="city">Chicago</field>
+            <field name="country_name">United States</field>
+            <field name="expected_price">320</field>
+            <field name="bedrooms">2</field>
+            <field name="max_guests">4</field>
+            <field name="has_garden">False</field>
+            <field name="pets_allowed">False</field>
+            <field name="washing_machine">True</field>
+            <field name="description">Stylish downtown residence near top dining, galleries, and riverwalk.</field>
+            <field name="amenities">City skyline balcony
+Smart home climate control
+24/7 concierge access
+High-speed fiber Wi-Fi</field>
+        </record>
+        <record id="property_pine_ridge" model="estate.property">
+            <field name="name">Pine Ridge Sanctuary - Aspen</field>
+            <field name="city">Aspen</field>
+            <field name="country_name">United States</field>
+            <field name="expected_price">540</field>
+            <field name="bedrooms">3</field>
+            <field name="max_guests">6</field>
+            <field name="has_garden">True</field>
+            <field name="pets_allowed">True</field>
+            <field name="washing_machine">True</field>
+            <field name="description">Warm alpine retreat surrounded by pine trails and mountain views.</field>
+            <field name="amenities">Outdoor firepit &amp; deck
+Heated ski storage
+Private garden
+Washer &amp; dryer</field>
+        </record>
+        <record id="property_corniche_sharjah" model="estate.property">
+            <field name="name">Corniche Apartment - Sharjah</field>
+            <field name="city">Sharjah</field>
+            <field name="country_name">United Arab Emirates</field>
+            <field name="expected_price">450</field>
+            <field name="bedrooms">3</field>
+            <field name="max_guests">6</field>
+            <field name="has_garden">False</field>
+            <field name="pets_allowed">True</field>
+            <field name="washing_machine">True</field>
+            <field name="description">Spacious waterfront apartment overlooking Khalid Lagoon and Sharjah Corniche.</field>
+            <field name="amenities">Lagoon view balcony
+Covered parking
+Washer &amp; full kitchen
+Family-friendly building</field>
+        </record>
+    </data>
+</odoo>
