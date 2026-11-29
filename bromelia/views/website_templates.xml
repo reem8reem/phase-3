@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Update main company to Bromelia by Vanda (Dubai, UAE) for PDF reports -->
+    <function model="res.company" name="write">
+        <value eval="[ref('base.main_company')]"/>
+        <value eval="{'name': 'Bromelia by Vanda', 'city': 'Dubai', 'country_id': ref('base.ae')}"/>
+    </function>
+
 
     <!-- Website Top Menu Links -->
     <record id="menu_bromelia_properties" model="website.menu">

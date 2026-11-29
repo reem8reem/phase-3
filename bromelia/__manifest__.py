@@ -22,6 +22,7 @@
         'views/login_template.xml',
         'views/authenticate_template.xml',
         'views/welcome_template.xml',
+        'views/membership_product_data.xml',
     ],
     'assets': {
         'web.assets_frontend': [

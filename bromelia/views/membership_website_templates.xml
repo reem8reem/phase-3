@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- Hide quantity selector on membership product pages -->
+    <template id="bromelia_hide_product_quantity" inherit_id="website_sale.product_quantity" name="Hide Product Quantity">
+        <xpath expr="//div[hasclass('css_quantity')]" position="replace"/>
+    </template>
+
     <!-- Replace "Your Logo" with Bromelia Logo on Dark Purple Badge -->
     <template id="bromelia_navbar_logo" inherit_id="website.template_header_default" name="Bromelia Navbar Logo">
         <xpath expr="//t[@t-call='website.placeholder_header_brand']" position="replace">

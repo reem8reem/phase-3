@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="product_bromelia_weekly_plan" model="product.template">
+            <field name="name">Bromelia's Weekly plan</field>
+            <field name="type">service</field>
+            <field name="list_price">38.99</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="product_bromelia_monthly_plan" model="product.template">
+            <field name="name">Bromelia's Monthly Plan</field>
+            <field name="type">service</field>
+            <field name="list_price">84.99</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="website_published" eval="True"/>
+        </record>
+    </data>
+</odoo>

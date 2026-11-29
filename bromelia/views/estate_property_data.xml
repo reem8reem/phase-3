@@ -2,9 +2,9 @@
 <odoo>
     <data noupdate="0">
         <record id="property_azure_horizon" model="estate.property">
-            <field name="name">Azure Horizon Villa - Malibu</field>
-            <field name="city">Malibu</field>
-            <field name="country_name">United States</field>
+            <field name="name">Azure Horizon Villa - Ajman</field>
+            <field name="city">Ajman</field>
+            <field name="country_name">United Arab Emirates</field>
             <field name="expected_price">850</field>
             <field name="bedrooms">4</field>
             <field name="max_guests">8</field>
@@ -20,9 +20,9 @@ Chef's kitchen &amp; Nespresso
         </record>
 
         <record id="property_rani_villa" model="estate.property">
-            <field name="name">Rani Villa - Chicago</field>
-            <field name="city">Chicago</field>
-            <field name="country_name">United States</field>
+            <field name="name">Rani Villa - Dubai</field>
+            <field name="city">Dubai</field>
+            <field name="country_name">United Arab Emirates</field>
             <field name="expected_price">320</field>
             <field name="bedrooms">2</field>
             <field name="max_guests">4</field>
@@ -30,7 +30,7 @@ Chef's kitchen &amp; Nespresso
             <field name="pets_allowed">False</field>
             <field name="washing_machine">True</field>
             <field name="image_1920" type="base64" file="bromelia/static/src/img/rani.jpg"/>
-            <field name="description">Stylish downtown residence near top dining, galleries, and riverwalk.</field>
+            <field name="description">Stylish downtown residence near top dining, galleries, and waterfront promenade.</field>
             <field name="amenities">City skyline balcony
 Smart home climate control
 24/7 concierge access
@@ -38,9 +38,9 @@ High-speed fiber Wi-Fi</field>
         </record>
 
         <record id="property_pine_ridge" model="estate.property">
-            <field name="name">Pine Ridge Sanctuary - Aspen</field>
-            <field name="city">Aspen</field>
-            <field name="country_name">United States</field>
+            <field name="name">Pine Ridge Sanctuary - Fujairah</field>
+            <field name="city">Fujairah</field>
+            <field name="country_name">United Arab Emirates</field>
             <field name="expected_price">540</field>
             <field name="bedrooms">3</field>
             <field name="max_guests">6</field>
@@ -48,9 +48,9 @@ High-speed fiber Wi-Fi</field>
             <field name="pets_allowed">True</field>
             <field name="washing_machine">True</field>
             <field name="image_1920" type="base64" file="bromelia/static/src/img/pine_ridge.jpg"/>
-            <field name="description">Warm alpine retreat surrounded by pine trails and mountain views.</field>
+            <field name="description">Warm mountain retreat surrounded by scenic trails and Hajar Mountain views.</field>
             <field name="amenities">Outdoor firepit &amp; deck
-Heated ski storage
+Scenic mountain terrace
 Private garden
 Washer &amp; dryer</field>
         </record>

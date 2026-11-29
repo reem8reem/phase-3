@@ -45,3 +45,8 @@
     display: inline-block;
 }
 .bromelia [id^="prop-"] { scroll-margin-top: 110px; }
+/* Hide quantity selector on membership product pages */
+.o_wsale_product_page .css_quantity,
+#product_details .css_quantity {
+    display: none !important;
+}
