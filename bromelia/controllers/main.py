@@ -403,6 +403,17 @@ class BromeliaSignup(AuthSignupHome):
 
         return values
 
+    @http.route('/web/signup', type='http', auth='public', website=True, sitemap=False)
+    def web_auth_signup(self, *args, **kw):
+        response = super().web_auth_signup(*args, **kw)
+        if request.httprequest.method == 'POST' and request.session.uid:
+            new_user = request.env['res.users'].sudo().browse(request.session.uid)
+            if new_user.exists() and not new_user._is_public():
+                new_user.write({'is_bromelia_verified': False})
+                _generate_and_save_otp(new_user, channel='email')
+                return request.redirect('/bromelia/authenticate')
+        return response
+
     # Preserve Odoo's standard login route.
     @http.route()
     def web_login(self, *args, **kw):
