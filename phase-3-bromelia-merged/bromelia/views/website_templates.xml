@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website Top Menu Links -->
+    <record id="menu_bromelia_properties" model="website.menu">
+        <field name="name">Properties</field>
+        <field name="url">/properties</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+    <record id="menu_bromelia_bookings" model="website.menu">
+        <field name="name">My Bookings</field>
+        <field name="url">/bookings</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">30</field>
+    </record>
+    <record id="menu_bromelia_favourites" model="website.menu">
+        <field name="name">❤️ Favourites</field>
+        <field name="url">/properties?favs=1</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+    <!-- 1. Properties Catalog Page (/properties) -->
+    <template id="properties_page" name="Bromelia Properties">
+        <t t-call="website.layout">
+            <div class="bromelia-page">
+                <div class="oe_structure" id="oe_structure_bromelia_properties_top"/>
+                <div class="container">
+                    <div class="bromelia-hero">
+                        <h1 class="fw-bold mb-1">Discover Properties</h1>
+                        <p class="mb-3 opacity-75">Find the perfect stay managed by Bromelia by Vanda.</p>
+                        <a t-if="not is_public" href="/properties?favs=1" class="btn btn-light fw-bold mb-3" style="color:#66457D;">❤️ View favourites</a>
+                        <form action="/properties" method="get" class="row g-2">
+                            <div class="col-md-5">
+                                <input type="text" name="q" t-att-value="q" class="form-control" placeholder="Search city, country, or villa..."/>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="number" name="guests" t-att-value="guests" min="1" max="20" class="form-control" placeholder="Guests"/>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-center">
+                                <div class="form-check text-white">
+                                    <input class="form-check-input" type="checkbox" name="pets" value="1" id="filterPets" t-att-checked="pets and 'checked' or None"/>
+                                    <label class="form-check-label" for="filterPets">Pets allowed</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-light w-100 fw-bold" style="color:#66457D;">Search</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <p t-if="not props" class="text-center text-muted py-5">
+                        <t t-if="favs">You haven't saved any favourites yet. Tap the ♡ on a property to save it.</t>
+                        <t t-else="">No properties match your search.</t>
+                    </p>
+
+                    <div class="row g-4">
+                        <t t-foreach="props" t-as="p">
+                            <div class="col-md-6 col-lg-4" t-attf-id="prop-#{p.id}">
+                                <div class="bromelia-card h-100 d-flex flex-column">
+                                    <div style="height:210px;background:#e6dcf2;position:relative;overflow:hidden;">
+                                        <div t-field="p.image_1920" t-options="{'widget': 'image', 'class': 'w-100 h-100', 'style': 'object-fit:cover;'}" class="w-100 h-100 d-flex align-items-center justify-content-center text-muted fw-bold"/>
+                                        <form t-if="not is_public" t-attf-action="/properties/#{p.id}/favorite" method="post" style="position:absolute;top:12px;right:12px;">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <input type="hidden" name="redirect" t-att-value="request.httprequest.full_path"/>
+                                            <button type="submit" class="btn btn-light btn-sm rounded-circle shadow-sm" title="Favorite">
+                                                <span t-if="p.id in fav_ids" style="color:#e53e3e;">&#9829;</span>
+                                                <span t-else="" style="color:#66457D;">&#9825;</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <div class="p-4 flex-grow-1 d-flex flex-column">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="fw-bold mb-0" style="color:#3b234a;"><t t-esc="p.name"/></h5>
+                                        </div>
+                                        <p class="text-muted small mb-2"><t t-esc="p.city"/>, <t t-esc="p.country_name"/></p>
+                                        <div class="mb-3 d-flex flex-wrap gap-2">
+                                            <span class="bromelia-badge"><t t-esc="p.bedrooms"/> Bedrooms</span>
+                                            <span class="bromelia-badge"><t t-esc="p.max_guests"/> Guests</span>
+                                            <span t-if="p.pets_allowed" class="bromelia-badge">Pets OK</span>
+                                        </div>
+                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
+                                            <div>
+                                                <span class="fw-bold fs-5" style="color:#66457D;"><t t-esc="'%.0f' % p.expected_price"/> AED</span>
+                                                <span class="text-muted small">/ night</span>
+                                            </div>
+                                            <a t-attf-href="/properties/#{p.id}" class="btn bromelia-btn px-3">Book Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <div class="oe_structure" id="oe_structure_bromelia_properties_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- 2. Property Detail & Booking Page (/properties/<id>) -->
+    <template id="property_detail_page" name="Bromelia Property Detail">
+        <t t-call="website.layout">
+            <div class="bromelia-page">
+                <div class="oe_structure" id="oe_structure_bromelia_detail_top"/>
+                <div class="container">
+                    <a href="/properties" class="btn btn-link text-decoration-none mb-3" style="color:#66457D;">← Back to Properties</a>
+                    <div class="bromelia-card p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                            <div>
+                                <h1 class="fw-bold mb-1" style="color:#3b234a;"><t t-esc="prop.name"/></h1>
+                                <p class="text-muted mb-0"><t t-esc="prop.city"/>, <t t-esc="prop.country_name"/></p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fs-4 fw-bold" style="color:#66457D;"><t t-esc="'%.0f' % prop.expected_price"/> AED / night</span>
+                                <form t-if="not is_public" t-attf-action="/properties/#{prop.id}/favorite" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="redirect" t-attf-value="/properties/#{prop.id}"/>
+                                    <button type="submit" class="btn btn-outline-secondary rounded-pill">
+                                        <span t-if="is_fav" style="color:#e53e3e;">&#9829; Saved</span>
+                                        <span t-else="">&#9825; Save</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Photo Gallery (up to 3 photos) -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6" t-if="prop.image_1920">
+                                <img t-att-src="image_data_uri(prop.image_1920)" class="img-fluid rounded-3 w-100" style="max-height:320px;object-fit:cover;"/>
+                            </div>
+                            <div class="col-md-3" t-if="prop.image_secondary">
+                                <img t-att-src="image_data_uri(prop.image_secondary)" class="img-fluid rounded-3 w-100" style="max-height:320px;object-fit:cover;"/>
+                            </div>
+                            <div class="col-md-3" t-if="prop.image_tertiary">
+                                <img t-att-src="image_data_uri(prop.image_tertiary)" class="img-fluid rounded-3 w-100" style="max-height:320px;object-fit:cover;"/>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- Left: Description, Amenities, Host Info -->
+                            <div class="col-lg-7">
+                                <h4 class="fw-bold" style="color:#66457D;">About this property</h4>
+                                <p><t t-esc="prop.description"/></p>
+
+                                <div class="d-flex flex-wrap gap-2 mb-4">
+                                    <span class="bromelia-badge"><t t-esc="prop.bedrooms"/> Bedrooms</span>
+                                    <span class="bromelia-badge">Max <t t-esc="prop.max_guests"/> Guests</span>
+                                    <span class="bromelia-badge">Garden: <t t-esc="prop.has_garden and 'Yes' or 'No'"/></span>
+                                    <span class="bromelia-badge">Washing Machine: <t t-esc="prop.washing_machine and 'Yes' or 'No'"/></span>
+                                    <span class="bromelia-badge">Pets: <t t-esc="prop.pets_allowed and 'Allowed' or 'Not Allowed'"/></span>
+                                </div>
+
+                                <t t-if="amenities">
+                                    <h5 class="fw-bold" style="color:#66457D;">Highlights &amp; Amenities</h5>
+                                    <ul>
+                                        <t t-foreach="amenities" t-as="item">
+                                            <li><t t-esc="item"/></li>
+                                        </t>
+                                    </ul>
+                                </t>
+
+                                <div class="p-3 rounded-3 mt-4" style="background:#f6f2fb;">
+                                    <h5 class="fw-bold mb-1" style="color:#66457D;">Hosted by <t t-esc="prop.salesperson_id.name or 'Bromelia Host'"/></h5>
+                                    <p class="mb-0 small text-muted"><t t-esc="prop.host_bio"/></p>
+                                </div>
+                            </div>
+
+                            <!-- Right: Booking Card -->
+                            <div class="col-lg-5">
+                                <div class="p-4 rounded-4" style="background:#f6f2fb;border:1px solid #d9c6ec;">
+                                    <h4 class="fw-bold mb-3" style="color:#3b234a;">Plan Your Stay</h4>
+
+                                    <div t-if="error" class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+
+                                    <t t-if="is_public">
+                                        <p class="text-muted">Please sign in to book this property.</p>
+                                        <a href="/web/login" class="btn bromelia-btn w-100">Sign In to Book</a>
+                                    </t>
+                                    <t t-else="">
+                                        <form t-attf-action="/properties/#{prop.id}/book" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <div class="row g-2 mb-3">
+                                                <div class="col-6">
+                                                    <label class="form-label fw-semibold small">Check-In</label>
+                                                    <input type="date" id="bromelia_check_in" name="check_in" class="form-control" t-att-min="today" t-att-value="form.get('check_in') or today" required="required"/>
+                                                </div>
+                                                <div class="col-6">
+                                                    <label class="form-label fw-semibold small">Check-Out</label>
+                                                    <input type="date" id="bromelia_check_out" name="check_out" class="form-control" t-att-min="tomorrow" t-att-value="form.get('check_out') or tomorrow" required="required"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="row g-2 mb-3">
+                                                <div class="col-6">
+                                                    <label class="form-label fw-semibold small">Adults (13+)</label>
+                                                    <select name="adults" class="form-select">
+                                                        <t t-foreach="adult_options" t-as="n">
+                                                            <option t-att-value="n" t-att-selected="str(n) == str(form.get('adults', 1)) and 'selected' or None"><t t-esc="n"/></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-6">
+                                                    <label class="form-label fw-semibold small">Children (2-12)</label>
+                                                    <select name="children" class="form-select">
+                                                        <t t-foreach="child_options" t-as="n">
+                                                            <option t-att-value="n" t-att-selected="str(n) == str(form.get('children', 0)) and 'selected' or None"><t t-esc="n"/></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="row g-2 mb-3">
+                                                <div class="col-6">
+                                                    <label class="form-label fw-semibold small">Infants (Under 2)</label>
+                                                    <select name="infants" class="form-select">
+                                                        <t t-foreach="small_options" t-as="n">
+                                                            <option t-att-value="n" t-att-selected="str(n) == str(form.get('infants', 0)) and 'selected' or None"><t t-esc="n"/></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                                <div class="col-6">
+                                                    <label class="form-label fw-semibold small">Pets</label>
+                                                    <select name="pets" class="form-select">
+                                                        <t t-foreach="small_options" t-as="n">
+                                                            <option t-att-value="n" t-att-selected="str(n) == str(form.get('pets', 0)) and 'selected' or None"><t t-esc="n"/></option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center p-2 mb-3 rounded bg-white">
+                                                <span class="fw-semibold">Estimated Total (<span id="bromelia_live_nights">1 night</span>):</span>
+                                                <span id="bromelia_live_total" class="fw-bold" style="color:#66457D;" t-att-data-rate="prop.expected_price">
+                                                    <t t-esc="'%.2f' % prop.expected_price"/> AED
+                                                </span>
+                                            </div>
+
+                                            <button type="submit" class="btn bromelia-btn w-100 py-2">Confirm &amp; Proceed to Payment</button>
+                                        </form>
+                                        <script>
+                                            (function () {
+                                                var inEl = document.getElementById('bromelia_check_in');
+                                                var outEl = document.getElementById('bromelia_check_out');
+                                                var totalEl = document.getElementById('bromelia_live_total');
+                                                var nightsEl = document.getElementById('bromelia_live_nights');
+                                                if (!inEl || !outEl || !totalEl || !nightsEl) return;
+                                                var rate = parseFloat(totalEl.getAttribute('data-rate') || '0') || 0;
+                                                function updateTotal() {
+                                                    if (inEl.value) {
+                                                        var d1 = new Date(inEl.value + 'T00:00:00');
+                                                        var nextDay = new Date(d1.getTime() + 86400000);
+                                                        var minOut = nextDay.toISOString().slice(0, 10);
+                                                        outEl.setAttribute('min', minOut);
+                                                        if (!outEl.value || outEl.value &lt;= inEl.value) {
+                                                            outEl.value = minOut;
+                                                        }
+                                                    }
+                                                    var startD = new Date(inEl.value + 'T00:00:00');
+                                                    var endD = new Date(outEl.value + 'T00:00:00');
+                                                    var diffDays = Math.round((endD - startD) / 86400000);
+                                                    var nights = diffDays > 0 ? diffDays : 1;
+                                                    nightsEl.textContent = nights + (nights === 1 ? ' night' : ' nights');
+                                                    totalEl.textContent = (nights * rate).toFixed(2) + ' AED';
+                                                }
+                                                inEl.addEventListener('change', updateTotal);
+                                                outEl.addEventListener('change', updateTotal);
+                                                updateTotal();
+                                            })();
+                                        </script>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_structure" id="oe_structure_bromelia_detail_bottom"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- 3. Single Booking & Payment Page (/bookings/<id>) -->
+    <template id="booking_page" name="Bromelia Booking Payment">
+        <t t-call="website.layout">
+            <div class="bromelia-page">
+                <div class="container" style="max-width:720px;">
+                    <div class="bromelia-hero">
+                        <h2 class="fw-bold mb-1">Booking Summary</h2>
+                        <p class="mb-0 opacity-75">Review your stay details and complete payment.</p>
+                    </div>
+
+                    <div t-if="confirmed or booking.state == 'paid'" class="alert alert-success rounded-3 mb-4" role="alert">
+                        <h5 class="fw-bold mb-1">Payment Completed — Booking Confirmed!</h5>
+                        <p class="mb-0">Your stay at <strong><t t-esc="booking.property_id.name"/></strong> is confirmed.</p>
+                    </div>
+
+                    <div class="bromelia-card p-4">
+                        <h4 class="fw-bold" style="color:#3b234a;"><t t-esc="booking.property_id.name"/></h4>
+                        <p class="text-muted"><t t-esc="booking.location"/></p>
+                        <hr/>
+                        <div class="row mb-3">
+                            <div class="col-6"><strong>Check-in:</strong> <t t-esc="booking.check_in_date"/></div>
+                            <div class="col-6"><strong>Check-out:</strong> <t t-esc="booking.check_out_date"/></div>
+                            <div class="col-6 mt-2"><strong>Nights:</strong> <t t-esc="booking.nights"/></div>
+                            <div class="col-6 mt-2"><strong>Total:</strong> <span class="fw-bold" style="color:#66457D;"><t t-esc="'%.2f' % booking.total_amount"/> AED</span></div>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Status:</strong> <span class="bromelia-badge text-uppercase"><t t-esc="booking.state"/></span>
+                        </div>
+
+                        <t t-if="booking.state == 'draft'">
+                            <button type="button" class="btn bromelia-btn w-100 py-2" data-bs-toggle="modal" data-bs-target="#bromeliaPayModal">
+                                Choose Payment Method &amp; Pay (<t t-esc="'%.2f' % booking.total_amount"/> AED)
+                            </button>
+                            <form t-attf-action="/bookings/#{booking.id}/cancel" method="post" class="mt-2">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="btn btn-outline-danger w-100">Cancel Booking</button>
+                            </form>
+
+                            <!-- Payment Method Pop-Up Modal -->
+                            <div class="modal fade" id="bromeliaPayModal" tabindex="-1" aria-labelledby="bromeliaPayModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content rounded-4">
+                                        <form t-attf-action="/bookings/#{booking.id}/pay" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <div class="modal-header" style="background:linear-gradient(135deg,#66457D 0%,#7C6092 100%);color:#fff;border-top-left-radius:1rem;border-top-right-radius:1rem;">
+                                                <h5 class="modal-title fw-bold" id="bromeliaPayModalLabel">Choose Payment Method</h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body p-4">
+                                                <p class="text-muted mb-3">Total due: <strong><t t-esc="'%.2f' % booking.total_amount"/> AED</strong></p>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="radio" name="payment_method" id="payCard" value="card" checked="checked"/>
+                                                    <label class="form-check-label" for="payCard">Credit Card</label>
+                                                </div>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="radio" name="payment_method" id="payDebit" value="debit"/>
+                                                    <label class="form-check-label" for="payDebit">Debit Card</label>
+                                                </div>
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="radio" name="payment_method" id="payCash" value="cash"/>
+                                                    <label class="form-check-label" for="payCash">Cash</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="payment_method" id="payBank" value="bank"/>
+                                                    <label class="form-check-label" for="payBank">Bank Transfer</label>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn bromelia-btn px-4">Confirm Payment</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <div class="mt-3">
+                            <a href="/bookings" class="btn btn-link" style="color:#66457D;">View All My Bookings</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 4. My Bookings List Page (/bookings) -->
+    <template id="bookings_page" name="My Bookings">
+        <t t-call="website.layout">
+            <div class="bromelia-page">
+                <div class="container">
+                    <div class="bromelia-hero">
+                        <h1 class="fw-bold mb-1">My Bookings</h1>
+                        <p class="mb-0 opacity-75">Manage your upcoming and past stays with Bromelia by Vanda.</p>
+                    </div>
+                    <div class="row g-3">
+                        <t t-foreach="bookings" t-as="b">
+                            <div class="col-md-6">
+                                <div class="bromelia-card p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="fw-bold mb-0" style="color:#3b234a;"><t t-esc="b.property_id.name"/></h5>
+                                        <span class="bromelia-badge text-uppercase"><t t-esc="b.state"/></span>
+                                    </div>
+                                    <p class="text-muted small mb-2"><t t-esc="b.check_in_date"/> → <t t-esc="b.check_out_date"/> (<t t-esc="b.nights"/> nights)</p>
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="fw-bold" style="color:#66457D;"><t t-esc="'%.2f' % b.total_amount"/> AED</span>
+                                        <a t-attf-href="/bookings/#{b.id}" class="btn bromelia-btn btn-sm">Open Booking</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <div t-if="not bookings" class="col-12">
+                            <div class="bromelia-card p-5 text-center">
+                                <p class="text-muted mb-3">You don't have any bookings yet.</p>
+                                <a href="/properties" class="btn bromelia-btn">Browse Properties</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
