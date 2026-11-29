@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Window Action -->
+    <record id="action_membership_application" model="ir.actions.act_window">
+        <field name="name">Membership Applications</field>
+        <field name="res_model">bromelia.membership.application</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Main Membership Menu -->
+    <menuitem
+        id="menu_membership_root"
+        name="Membership"
+        sequence="10"
+    />
+
+    <!-- Membership Application Submenu -->
+    <menuitem
+        id="menu_membership_application"
+        name="Membership Applications"
+        parent="menu_membership_root"
+        action="action_membership_application"
+        sequence="1"
+    />
+</odoo>
