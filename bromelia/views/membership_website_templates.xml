@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+    <!-- Replace "Your Logo" with Bromelia Logo on Dark Purple Badge -->
+    <template id="bromelia_navbar_logo" inherit_id="website.template_header_default" name="Bromelia Navbar Logo">
+        <xpath expr="//t[@t-call='website.placeholder_header_brand']" position="replace">
+            <a href="/properties" class="navbar-brand logo d-inline-flex align-items-center gap-2 py-1 px-3 rounded-pill text-decoration-none me-3"
+               style="background: linear-gradient(135deg, #2b0f47 0%, #5b2c83 100%); box-shadow: 0 3px 10px rgba(43, 15, 71, 0.25);">
+                <img src="/bromelia/static/src/img/logo.png?v=5" alt="Bromelia" style="height: 30px; width: auto;"/>
+                <span class="fw-bold text-white" style="font-size: 1.05rem; letter-spacing: 0.4px;">Bromelia</span>
+            </a>
+        </xpath>
+    </template>
+
+
     <template id="bromelia_demo_card_option"
               inherit_id="payment.form">
 
