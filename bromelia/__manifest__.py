@@ -17,5 +17,6 @@
         "security/ir.model.access.csv",
         'views/login_template.xml',
         'views/authenticate_template.xml',
+        'views/welcome_template.xml',
     ]
 }

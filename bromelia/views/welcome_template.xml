@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="welcome_template" name="Bromelia Welcome">
+    <t t-call="web.layout">
+      <t t-set="title">Welcome to Bromelia</t>
+      <t t-set="head">
+        <link rel="stylesheet" href="/bromelia/static/src/css/login.css"/>
+        <style>
+          .b-welcome-card {
+            text-align: center;
+            padding: 56px 36px;
+            animation: welcomeFadeIn 0.8s ease-out forwards;
+            cursor: pointer;
+          }
+          .b-welcome-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 22px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoPulse 2.4s ease-in-out infinite;
+          }
+          .b-welcome-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+          .b-welcome-sub {
+            font-size: 1rem;
+            opacity: 0.85;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+          }
+          .b-welcome-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin: 0;
+          }
+          .b-fade-out {
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+          }
+          @keyframes welcomeFadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+          }
+          @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+          }
+        </style>
+      </t>
+
+      <div class="b-page" onclick="goToLogin()">
+        <canvas id="bromelia-canvas"></canvas>
+
+        <div class="b-wrap">
+          <div class="b-card b-welcome-card" id="welcome-card">
+            <div class="b-welcome-logo">
+              <img src="/bromelia/static/src/img/logo.png?v=5" alt="Bromelia"
+                   onerror="this.style.display='none';document.getElementById('b-welcome-fallback').style.display='block';"/>
+              <svg id="b-welcome-fallback" viewBox="-50 -50 100 100" width="90" height="90"
+                   style="display:none" fill="none" stroke="#fff" stroke-width="2.5">
+                <g>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-22" rx="11" ry="22" transform="rotate(288)"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="b-welcome-sub">Welcome to</p>
+            <h1 class="b-welcome-title">Bromelia</h1>
+          </div>
+        </div>
+      </div>
+
+      <script src="/bromelia/static/src/js/login.js"></script>
+      <script>
+        let redirected = false;
+        function goToLogin() {
+          if (redirected) return;
+          redirected = true;
+          const card = document.getElementById('welcome-card');
+          if (card) card.classList.add('b-fade-out');
+          setTimeout(() => {
+            window.location.href = '/bromelia/login';
+          }, 400);
+        }
+
+        // Automatically transition after 3 seconds
+        setTimeout(goToLogin, 3000);
+      </script>
+    </t>
+  </template>
+</odoo>

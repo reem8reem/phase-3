@@ -67,6 +67,13 @@
                 <button type="button" id="b-toggle" class="b-toggle">Show</button>
               </div>
 
+              <div style="text-align: right; margin-top: 8px; margin-bottom: 18px;">
+                <a href="javascript:void(0);"
+                   style="color: rgba(255,255,255,0.85); font-size: 0.85rem; text-decoration: underline; cursor: pointer;">
+                  Forgot password?
+                </a>
+              </div>
+
               <button type="submit" class="b-btn"><span>Log in</span></button>
             </form>
 

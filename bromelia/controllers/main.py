@@ -411,7 +411,7 @@ class BromeliaSignup(AuthSignupHome):
 
 
 # =========================================================
-# BROMELIA ROOT ROUTE
+# BROMELIA WELCOME & ROOT ROUTE
 # =========================================================
 
 class BromeliaRoot(http.Controller):
@@ -422,6 +422,13 @@ class BromeliaRoot(http.Controller):
         print("[BROMELIA] ROOT ROUTE OPENED", flush=True)
 
         if not request.session.uid:
-            return request.redirect('/bromelia/login')
+            return request.redirect('/bromelia/welcome')
 
         return request.redirect('/bromelia/home')
+
+    @http.route('/bromelia/welcome', type='http', auth='public', website=False)
+    def welcome_page(self, **kw):
+
+        print("[BROMELIA] WELCOME PAGE OPENED", flush=True)
+
+        return request.render('bromelia.welcome_template')
