@@ -1,31 +1,15 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Action that opens the custom Bromelia login page -->
-    <record id="bromelia_login_action" model="ir.actions.act_url">
-        <field name="name">Bromelia Login</field>
-        <field name="url">/bromelia/login</field>
-        <field name="target">self</field>
-    </record>
-
-    <!-- Main Bromelia app menu -->
-    <menuitem id="estate_menu_root"
-              name="Bromelia"
-              action="bromelia_login_action">
-
-        <!-- Property Settings -->
+    <menuitem id="estate_menu_root" name="Bromelia">
         <menuitem id="estate_first_level_menu" name="Property Settings">
-            <menuitem id="estate_model_menu_action"
-                      action="estate_property_action"/>
+            <menuitem id="estate_model_menu_action" action="estate_property_action"/>
         </menuitem>
-
-        <!-- Settings -->
+        <menuitem id="estate_bookings_first_level_menu" name="Bookings">
+            <menuitem id="estate_booking_menu" action="estate_booking_action"/>
+        </menuitem>
         <menuitem id="estate_type_first_level_menu" name="Settings">
-            <menuitem id="estate_type_model_menu_action"
-                      action="estate_property_type_action"/>
-            <menuitem id="estate_tag_model_menu_action"
-                      action="estate_property_tag_action"/>
+            <menuitem id="estate_type_model_menu_action" action="estate_property_type_action"/>
+            <menuitem id="estate_tag_model_menu_action" action="estate_property_tag_action"/>
         </menuitem>
-
     </menuitem>
 </odoo>
-

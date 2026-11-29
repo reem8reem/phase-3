@@ -64,7 +64,7 @@
                             <div class="col-md-6 col-lg-4" t-attf-id="prop-#{p.id}">
                                 <div class="bromelia-card h-100 d-flex flex-column">
                                     <div style="height:210px;background:#e6dcf2;position:relative;overflow:hidden;">
-                                        <div t-field="p.image_1920" t-options="{'widget': 'image', 'class': 'w-100 h-100', 'style': 'object-fit:cover;'}" class="w-100 h-100 d-flex align-items-center justify-content-center text-muted fw-bold"/>
+                                        <img t-if="p.image_1920" t-att-src="image_data_uri(p.image_1920)" class="w-100 h-100" style="object-fit:cover;" alt="Property Photo"/>
                                         <form t-if="not is_public" t-attf-action="/properties/#{p.id}/favorite" method="post" style="position:absolute;top:12px;right:12px;">
                                             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                             <input type="hidden" name="redirect" t-att-value="request.httprequest.full_path"/>
