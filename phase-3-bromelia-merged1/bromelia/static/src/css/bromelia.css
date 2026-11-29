@@ -1,0 +1,47 @@
+/* Bromelia by Vanda Website Theme */
+.bromelia-page {
+    background-color: #f6f2fb;
+    min-height: 85vh;
+    padding: 32px 0 60px;
+}
+.bromelia-hero {
+    background: linear-gradient(135deg, #66457D 0%, #8C6BB1 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(102, 69, 125, 0.18);
+}
+.bromelia-card {
+    background: #ffffff;
+    border: 1px solid #e6dcf2;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(102, 69, 125, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.bromelia-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(102, 69, 125, 0.14);
+}
+.bromelia-btn {
+    background-color: #66457D !important;
+    border-color: #66457D !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.bromelia-btn:hover {
+    background-color: #533667 !important;
+    border-color: #533667 !important;
+}
+.bromelia-badge {
+    background-color: #ede4f7;
+    color: #533667;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+.bromelia [id^="prop-"] { scroll-margin-top: 110px; }
