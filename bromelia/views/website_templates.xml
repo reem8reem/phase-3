@@ -1,20 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Inject Bromelia Logo in Navbar & Animated Moving Background Across All Pages -->
-    <template id="bromelia_website_branding" inherit_id="website.layout" name="Bromelia Website Branding">
-        <xpath expr="//div[@id='wrapwrap']" position="before">
-            <canvas id="bromelia-canvas"></canvas>
-        </xpath>
-        <xpath expr="//a[hasclass('navbar-brand')]" position="replace">
-            <a href="/properties" class="navbar-brand logo d-flex align-items-center gap-2">
-                <img src="/bromelia/static/src/img/logo.png?v=5" alt="Bromelia" style="height: 36px; width: auto;"/>
-                <span class="fw-bold fs-4 text-white" style="letter-spacing: 0.5px;">Bromelia</span>
-            </a>
-        </xpath>
-        <xpath expr="//body" position="inside">
-            <script src="/bromelia/static/src/js/login.js"></script>
-        </xpath>
-    </template>
 
     <!-- Website Top Menu Links -->
     <record id="menu_bromelia_properties" model="website.menu">
@@ -35,6 +20,13 @@
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence" type="int">40</field>
     </record>
+        <record id="menu_bromelia_membership" model="website.menu">
+        <field name="name">Membership</field>
+        <field name="url">/membership</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">35</field>
+    </record>
+
     <!-- Automatically remove duplicate "Contact us" menu link across all websites -->
     <function model="website.menu" name="unlink">
         <value model="website.menu" search="[('url', '=', '/contactus')]"/>
