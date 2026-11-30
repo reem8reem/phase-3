@@ -2,7 +2,7 @@
 
 Software Engineering Project, Phase 3.
 
-## The final demo can be found in the branch **(Alya- final)**.
+## The final demo can be found in the branch **(Alya- Final)**.
 
 
 ## About
